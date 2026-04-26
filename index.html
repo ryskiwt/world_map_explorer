@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>せかいのくにをくらべてみよう</title>
+    <link rel="stylesheet" href="styles.css?v=20260426-kanji-ruby-antarctica" />
+  </head>
+  <body>
+    <main class="app" aria-label="せかいのくにをくらべてみよう">
+      <section class="workspace" aria-label="地球儀と国の選択">
+        <section class="globe-panel" aria-label="地球儀">
+          <div class="map-toolbar" aria-label="表示設定">
+            <div class="map-mode-options" role="radiogroup" aria-label="表示モード">
+              <label class="map-mode-option">
+                <input
+                  class="map-mode-input"
+                  type="radio"
+                  name="mapMode"
+                  value="globe"
+                  checked
+                />
+                <span data-map-mode-label="globe"><ruby>地球儀<rt>ちきゅうぎ</rt></ruby></span>
+              </label>
+              <label class="map-mode-option">
+                <input
+                  class="map-mode-input"
+                  type="radio"
+                  name="mapMode"
+                  value="mercator"
+                />
+                <span data-map-mode-label="mercator">メルカトル<ruby>地図<rt>ちず</rt></ruby></span>
+              </label>
+            </div>
+            <div
+              class="language-options"
+              role="radiogroup"
+              aria-label="表示言語"
+            >
+              <label class="language-option">
+                <input
+                  class="language-mode-input"
+                  type="radio"
+                  name="languageMode"
+                  value="ja"
+                  checked
+                />
+                <span data-language-label="ja"><ruby>日本語<rt>にほんご</rt></ruby></span>
+              </label>
+              <label class="language-option">
+                <input
+                  class="language-mode-input"
+                  type="radio"
+                  name="languageMode"
+                  value="en"
+                />
+                <span data-language-label="en">English</span>
+              </label>
+            </div>
+          </div>
+          <div class="globe-shell">
+            <canvas
+              id="globeCanvas"
+              width="620"
+              height="620"
+              aria-label="回転できる地球儀"
+            ></canvas>
+          </div>
+        </section>
+
+        <section class="compare-panel" aria-label="国の大きさ比較">
+          <div class="compare-toolbar" aria-label="選んだ国パネルを移動">
+            <div class="compare-title-group">
+              <span id="compareCountBadge" class="compare-count-badge">0</span>
+              <h2 id="compareTitle" class="compare-title">
+                <span class="ui-ruby">
+                  <span class="ui-ruby-reading" aria-hidden="true">えら</span>
+                  <span class="ui-ruby-base">選</span>
+                </span>
+                <span class="ui-plain">んだ</span>
+                <span class="ui-ruby">
+                  <span class="ui-ruby-reading" aria-hidden="true">くに</span>
+                  <span class="ui-ruby-base">国</span>
+                </span>
+              </h2>
+              <button id="clearCanvasButton" class="compare-clear-button" type="button">
+                <span class="compare-clear-label">
+                  <span class="ui-ruby">
+                    <span class="ui-ruby-reading" aria-hidden="true">から</span>
+                    <span class="ui-ruby-base">空</span>
+                  </span>
+                  <span class="ui-plain">にする</span>
+                </span>
+              </button>
+              <button
+                id="populationToggleButton"
+                class="compare-clear-button compare-population-toggle-button"
+                type="button"
+                aria-pressed="true"
+              ></button>
+            </div>
+            <div class="compare-window-actions" aria-label="パネル操作">
+              <button
+                id="compareMinimizeButton"
+                class="compare-window-button"
+                type="button"
+                aria-label="選んだ国パネルを初期表示に戻す"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 18h12" />
+                </svg>
+              </button>
+              <button
+                id="compareExpandButton"
+                class="compare-window-button compare-expand-button"
+                type="button"
+                aria-label="選んだ国パネルを最大化"
+                aria-pressed="false"
+                data-panel-mode="initial"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 7h10v10H7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="comparisonCanvas" class="comparison-canvas">
+            <div id="emptyState" class="empty-state">まだ国がありません</div>
+          </div>
+        </section>
+
+        <svg
+          id="countryInfoLeader"
+          class="country-info-leader"
+          aria-hidden="true"
+          hidden
+        >
+          <line id="countryInfoLeaderLine"></line>
+        </svg>
+
+        <aside
+          class="country-info-panel"
+          aria-label="クリックした国の情報"
+          hidden
+        >
+          <div id="countryInfo" class="country-info" aria-live="polite"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+    <script src="script.js?v=20260426-app-name"></script>
+  </body>
+</html>
